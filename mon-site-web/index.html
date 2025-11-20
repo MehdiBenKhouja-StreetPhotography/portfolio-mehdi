@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mehdi Ben Khouja | Street Photography</title>
+    
+    <style>
+        /* --- CSS MINIMALISTE --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #1a1a1a;
+            --accent-color: #555;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden; /* Empêche le scroll horizontal */
+        }
+
+        /* --- ANIMATION D'INTRO --- */
+        #intro-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; /* Fond noir pour l'intro */
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeOutOverlay 1s ease-in-out 3.5s forwards;
+            pointer-events: none; /* Permet de cliquer après l'anim */
+        }
+
+        #intro-text {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeInText 1s ease-in-out 0.5s forwards, fadeOutText 0.5s ease-in-out 3s forwards;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        @keyframes fadeInText { to { opacity: 1; } }
+        @keyframes fadeOutText { to { opacity: 0; } }
+        @keyframes fadeOutOverlay { 
+            to { opacity: 0; visibility: hidden; } 
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.95);
+            z-index: 100;
+        }
+
+        .logo { font-weight: bold; font-size: 1.2rem; letter-spacing: 1px; text-transform: uppercase; }
+        .menu a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        .menu a:hover { color: var(--accent-color); }
+
+        /* --- SECTIONS --- */
+        section { padding: 4rem 5%; max-width: 1200px; margin: 0 auto; }
+        h2 { font-size: 2rem; margin-bottom: 2rem; font-weight: 300; text-transform: uppercase; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+
+        /* --- ALBUMS (GRID) --- */
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .album-card {
+            background: #f4f4f4;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .album-card span {
+            position: relative; z-index: 2; color: #fff; font-size: 1.5rem; font-weight: bold; text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        /* Simulation d'image */
+        .placeholder-img {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #ccc;
+            transition: transform 0.5s;
+        }
+        .album-card:hover .placeholder-img { transform: scale(1.05); }
+
+        /* --- ÉVÉNEMENTS --- */
+        .event-item { margin-bottom: 2rem; }
+        .event-title { font-size: 1.2rem; font-weight: bold; }
+        .event-meta { color: #666; font-style: italic; margin-bottom: 0.5rem; }
+        .event-desc { font-size: 0.95rem; color: #333; text-align: justify;}
+
+        /* --- BIO --- */
+        .bio-container { display: flex; gap: 40px; flex-wrap: wrap; }
+        .bio-text { flex: 2; text-align: justify; }
+        .bio-stats { flex: 1; background: #f9f9f9; padding: 20px; border-left: 2px solid #333; }
+        .bio-stats h3 { font-size: 1rem; margin-top: 0; }
+
+        /* --- CONTACT --- */
+        .contact-info p { margin: 10px 0; }
+        .social-links a { display: inline-block; margin-right: 15px; color: var(--text-color); text-decoration: underline; }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; padding: 2rem; background: #f4f4f4; font-size: 0.8rem; margin-top: 4rem; }
+
+    </style>
+</head>
+<body>
+
+    <div id="intro-overlay">
+        <div id="intro-text">L'INSTANT SUSPENDU : LE MONDE À TRAVERS MON REGARD</div>
+    </div>
+
+    <nav>
+        <div class="logo">Mehdi Ben Khouja</div>
+        <div class="menu">
+            <a href="#albums">Albums</a>
+            <a href="#events">Événements</a>
+            <a href="#profil">Profil</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="albums">
+        <h2>Portfolios</h2>
+        <div class="album-grid">
+            <div class="album-card">
+                <div class="placeholder-img" style="background: url('image_maroc.jpg') center/cover #333;"></div>
+                <span>MAROC & HÉRITAGE</span>
+            </div>
+            <div class="album-card">
+                <div class="placeholder-img" style="background: url('lien_image_tbourida.jpg') center/cover #555;"></div>
+                <span>TBOURIDA</span>
+            </div>
+            <div class="album-card">
+                <div class="placeholder-img" style="background: url('lien_image_bx.jpg') center/cover #777;"></div>
+                <span>BRUXELLES / STREET</span>
+            </div>
+            <div class="album-card">
+                <div class="placeholder-img" style="background: url('lien_image_portraits.jpg') center/cover #999;"></div>
+                <span>LES OUBLIÉS (PORTRAITS)</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="events">
+        <h2>Expositions & Événements</h2>
+        
+        <div class="event-item">
+            <div class="event-title">Les Oubliés de la Médina</div>
+            <div class="event-meta">2022 | Espace Magh & Les Marolles, Bruxelles</div>
+            <p class="event-desc">
+                Une exploration sociologique et visuelle des pans cachés de la vie quotidienne dans la Médina. 
+                Ce projet questionne la résistance des modes de vie traditionnels face à la modernité et à la gentrification, 
+                à travers une série mêlant noir & blanc et couleur.
+            </p>
+            <a href="https://lesmarolles.be/event/les-oublies-de-la-medina-mehdi-ben-khouja/?lang=nl" target="_blank" style="font-size:0.8rem; color:#666;">Voir les archives de l'événement</a>
+        </div>
+
+        <div class="event-item">
+            <div class="event-title">Tbourida : Une histoire équestre</div>
+            <div class="event-meta">2019 | Espace Magh, Bruxelles</div>
+            <p class="event-desc">
+                Bien plus que du folklore, ce documentaire photographique analyse la Tbourida comme vecteur de lien social. 
+                Une immersion caractérisée par le mouvement, la poussière et la symbiose entre l'homme et l'animal.
+            </p>
+            <a href="https://marolles.brussels/event/tbourida-une-histoire-equestre-de-mehdi-ben-khouja/" target="_blank" style="font-size:0.8rem; color:#666;">Voir les archives de l'événement</a>
+        </div>
+    </section>
+
+    <section id="profil">
+        <h2>L'Observateur</h2>
+        <div class="bio-container">
+            <div class="bio-text">
+                <p><strong>"The Poetry of the Streets."</strong></p>
+                <p>
+                    Je suis chercheur en sociologie politique et photographe autodidacte. Mon travail se situe à l'intersection de l'analyse sociale et de l'art visuel.
+                    Né à Salé, mon regard a été façonné par la dynamique des villes marocaines et mon parcours académique à l'ULB.
+                </p>
+                <p>
+                    Inspiré par la démarche humaniste de photographes comme Vivian Maier, je cherche moins à capturer une "belle image" qu'à documenter une vérité sociale.
+                    De la frénésie du Printemps arabe au silence des ruelles bruxelloises, mon objectif tente de figer l'interaction humaine dans ce qu'elle a de plus brut et de plus poétique.
+                </p>
+            </div>
+            <div class="bio-stats">
+                <h3>Expertise & Focus</h3>
+                <ul style="list-style: none; padding: 0; font-size: 0.9rem;">
+                    <li>▪ Sociologie Politique</li>
+                    <li>▪ Photo Documentaire</li>
+                    <li>▪ Street Photography</li>
+                    <li>▪ Relations Internationales</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <div class="contact-info">
+            <p>Pour toute demande de collaboration, tirages ou expositions :</p>
+            <p><strong>Email :</strong> <a href="mailto:mehdi.benkhouja@gmail.com">mehdi.benkhouja@gmail.com</a></p>
+            
+            <div class="social-links" style="margin-top: 20px;">
+                <a href="https://www.facebook.com/Street.Photography.Mehdi" target="_blank">Facebook</a>
+                <a href="https://www.instagram.com/mehdi.benkhouja/" target="_blank">Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Mehdi Ben Khouja. Tous droits réservés.
+    </footer>
+
+</body>
+</html>
